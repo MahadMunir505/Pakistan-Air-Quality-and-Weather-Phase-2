@@ -1,0 +1,5 @@
+rank,model,params,mean_cv_mae,std_cv_mae,mean_cv_rmse,mean_cv_r2,mean_train_mae,mean_fit_seconds
+1,Ridge,model__alpha=10.0,23.1253,6.1166,34.3466,0.6305,13.9956,0.5927
+2,Ridge,model__alpha=1.0,23.3589,6.168,34.5578,0.627,14.0398,0.6298
+3,RandomForestRegressor,"model__n_estimators=60, model__min_samples_leaf=5, model__max_depth=8",24.7436,9.2382,38.5317,0.5647,8.8488,4.9734
+4,HistGradientBoostingRegressor,"model__max_iter=100, model__max_depth=4, model__learning_rate=0.1",26.0771,11.2882,40.9876,0.5185,8.7732,1.0692
