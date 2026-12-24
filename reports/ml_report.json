@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T08:52:11",
+  "generated_at": "2026-12-25T00:03:05",
   "task": {
     "type": "regression",
     "target": "target_pm2_5_24h",
@@ -121,7 +121,7 @@
     "excluded": "aqi (it is computed from PM2.5), date/year/month (not predictive in a 3-month window)"
   },
   "search": {
-    "type": "RandomizedSearchCV",
+    "type": "GridSearchCV",
     "cv": {
       "splitter": "TimeSeriesSplit",
       "n_splits": 5,
@@ -170,95 +170,102 @@
       "r2": "r2"
     },
     "refit_on": "mae",
-    "n_candidates": 4,
-    "n_fits": 20,
-    "n_fits_with_refit": 21,
+    "n_candidates": 16,
+    "n_fits": 80,
+    "n_fits_with_refit": 81,
     "grid": [
       {
         "model": "Ridge",
         "hyper_parameters": {
           "model__alpha": [
+            0.1,
             1.0,
-            10.0
+            10.0,
+            100.0
           ]
         },
-        "candidates": 2
+        "candidates": 4
       },
       {
         "model": "RandomForestRegressor",
         "hyper_parameters": {
           "model__n_estimators": [
-            60
+            150
           ],
           "model__max_depth": [
-            8
+            8,
+            16
           ],
           "model__min_samples_leaf": [
+            2,
             5
           ]
         },
-        "candidates": 1
+        "candidates": 4
       },
       {
         "model": "HistGradientBoostingRegressor",
         "hyper_parameters": {
           "model__learning_rate": [
+            0.03,
             0.1
           ],
           "model__max_iter": [
-            100
+            200,
+            400
           ],
           "model__max_depth": [
-            4
+            3,
+            6
           ]
         },
-        "candidates": 1
+        "candidates": 8
       }
     ],
     "best_model": "Ridge",
-    "best_params": "model__alpha=10.0",
-    "best_cv_mae": 23.1253,
-    "best_cv_mae_std": 6.1166,
-    "best_cv_rmse": 34.3466,
-    "best_cv_r2": 0.6305,
-    "best_train_mae": 13.9956,
-    "search_seconds": 23.0,
+    "best_params": "model__alpha=100.0",
+    "best_cv_mae": 22.5188,
+    "best_cv_mae_std": 5.1585,
+    "best_cv_rmse": 33.8968,
+    "best_cv_r2": 0.6325,
+    "best_train_mae": 14.1263,
+    "search_seconds": 53.9,
     "per_model": [
       {
         "model": "Ridge",
-        "params": "model__alpha=10.0",
-        "mean_cv_mae": 23.1253,
-        "std_cv_mae": 6.1166,
-        "mean_cv_rmse": 34.3466,
-        "mean_cv_r2": 0.6305
+        "params": "model__alpha=100.0",
+        "mean_cv_mae": 22.5188,
+        "std_cv_mae": 5.1585,
+        "mean_cv_rmse": 33.8968,
+        "mean_cv_r2": 0.6325
       },
       {
         "model": "RandomForestRegressor",
-        "params": "model__n_estimators=60, model__min_samples_leaf=5, model__max_depth=8",
-        "mean_cv_mae": 24.7436,
-        "std_cv_mae": 9.2382,
-        "mean_cv_rmse": 38.5317,
-        "mean_cv_r2": 0.5647
+        "params": "model__max_depth=8, model__min_samples_leaf=5, model__n_estimators=150",
+        "mean_cv_mae": 24.7049,
+        "std_cv_mae": 9.1906,
+        "mean_cv_rmse": 38.5336,
+        "mean_cv_r2": 0.565
       },
       {
         "model": "HistGradientBoostingRegressor",
-        "params": "model__max_iter=100, model__max_depth=4, model__learning_rate=0.1",
-        "mean_cv_mae": 26.0771,
-        "std_cv_mae": 11.2882,
-        "mean_cv_rmse": 40.9876,
-        "mean_cv_r2": 0.5185
+        "params": "model__learning_rate=0.03, model__max_depth=3, model__max_iter=200",
+        "mean_cv_mae": 25.4388,
+        "std_cv_mae": 10.5994,
+        "mean_cv_rmse": 39.3021,
+        "mean_cv_r2": 0.5539
       }
     ]
   },
   "test": {
-    "mae": 24.764,
-    "rmse": 36.376,
-    "r2": 0.4763,
+    "mae": 24.16,
+    "rmse": 35.969,
+    "r2": 0.4879,
     "rows": 2850,
-    "bias": -7.56,
-    "share_within_tol": 32.7,
+    "bias": -5.93,
+    "share_within_tol": 34.0,
     "tolerance": 10.0,
-    "mae_pct_of_mean": 36.9
+    "mae_pct_of_mean": 36.0
   },
   "baselines": {
     "Training mean": {
@@ -272,189 +279,189 @@
       "r2": 0.3685
     }
   },
-  "improvement_vs_persistence_pct": 2.6,
+  "improvement_vs_persistence_pct": 5.0,
   "per_city": [
     {
       "city": "Rawalpindi",
       "rows": 285,
-      "mae": 11.615,
-      "rmse": 15.361,
-      "r2": 0.5323
+      "mae": 11.754,
+      "rmse": 15.556,
+      "r2": 0.5203
     },
     {
       "city": "Islamabad",
       "rows": 285,
-      "mae": 11.732,
-      "rmse": 15.586,
-      "r2": 0.5185
+      "mae": 11.803,
+      "rmse": 15.763,
+      "r2": 0.5075
     },
     {
       "city": "Karachi",
       "rows": 285,
-      "mae": 13.899,
-      "rmse": 18.874,
-      "r2": -2.1278
+      "mae": 13.739,
+      "rmse": 18.803,
+      "r2": -2.104
     },
     {
       "city": "Peshawar",
       "rows": 285,
-      "mae": 14.852,
-      "rmse": 18.911,
-      "r2": 0.6426
+      "mae": 14.332,
+      "rmse": 18.525,
+      "r2": 0.6571
     },
     {
       "city": "Quetta",
       "rows": 285,
-      "mae": 18.175,
-      "rmse": 23.37,
-      "r2": -1.2871
+      "mae": 17.386,
+      "rmse": 22.67,
+      "r2": -1.152
     },
     {
       "city": "Rahim Yar Khan",
       "rows": 285,
-      "mae": 22.357,
-      "rmse": 28.444,
-      "r2": 0.4674
+      "mae": 21.821,
+      "rmse": 27.79,
+      "r2": 0.4916
     },
     {
       "city": "Sialkot",
       "rows": 285,
-      "mae": 31.256,
-      "rmse": 40.307,
-      "r2": 0.0962
-    },
-    {
-      "city": "Multan",
-      "rows": 285,
-      "mae": 33.195,
-      "rmse": 40.672,
-      "r2": 0.3291
+      "mae": 30.478,
+      "rmse": 39.845,
+      "r2": 0.1168
     },
     {
       "city": "Lahore",
       "rows": 285,
-      "mae": 34.7,
-      "rmse": 41.939,
-      "r2": -0.0956
+      "mae": 32.163,
+      "rmse": 40.351,
+      "r2": -0.0141
+    },
+    {
+      "city": "Multan",
+      "rows": 285,
+      "mae": 32.624,
+      "rmse": 40.259,
+      "r2": 0.3427
     },
     {
       "city": "Faisalabad",
       "rows": 285,
-      "mae": 55.862,
-      "rmse": 75.144,
-      "r2": 0.038
+      "mae": 55.5,
+      "rmse": 75.019,
+      "r2": 0.0412
     }
   ],
   "importance": [
     {
       "feature": "pm2_5",
-      "mae_increase": 10.7618,
-      "std": 0.4761
+      "mae_increase": 4.3392,
+      "std": 0.2649
     },
     {
       "feature": "city",
-      "mae_increase": 6.2973,
-      "std": 0.1433
-    },
-    {
-      "feature": "pm2_5_mean_24h",
-      "mae_increase": 3.7376,
-      "std": 0.1095
-    },
-    {
-      "feature": "pm2_5_lag_24h",
-      "mae_increase": 1.443,
-      "std": 0.154
+      "mae_increase": 4.0924,
+      "std": 0.0809
     },
     {
       "feature": "pm10",
-      "mae_increase": 1.2206,
-      "std": 0.1496
+      "mae_increase": 3.8555,
+      "std": 0.2756
     },
     {
-      "feature": "temperature",
-      "mae_increase": 0.9946,
-      "std": 0.0866
+      "feature": "pm2_5_mean_24h",
+      "mae_increase": 1.2518,
+      "std": 0.0528
     },
     {
-      "feature": "pm2_5_lag_1h",
-      "mae_increase": 0.48,
-      "std": 0.0354
-    },
-    {
-      "feature": "hour",
-      "mae_increase": 0.3197,
-      "std": 0.0394
-    },
-    {
-      "feature": "pressure",
-      "mae_increase": 0.2114,
-      "std": 0.0593
-    },
-    {
-      "feature": "wind_speed",
-      "mae_increase": 0.1473,
-      "std": 0.0279
-    },
-    {
-      "feature": "nitrogen_dioxide",
-      "mae_increase": 0.0871,
-      "std": 0.0068
-    },
-    {
-      "feature": "is_weekend",
-      "mae_increase": 0.0584,
-      "std": 0.0114
-    },
-    {
-      "feature": "pm2_5_lag_3h",
-      "mae_increase": 0.0136,
-      "std": 0.0025
-    },
-    {
-      "feature": "pm2_5_lag_12h",
-      "mae_increase": 0.0086,
-      "std": 0.0019
-    },
-    {
-      "feature": "ozone",
-      "mae_increase": 0.007,
-      "std": 0.0094
-    },
-    {
-      "feature": "pm2_5_lag_6h",
-      "mae_increase": -0.012,
-      "std": 0.0073
-    },
-    {
-      "feature": "precipitation",
-      "mae_increase": -0.0324,
-      "std": 0.0123
+      "feature": "pm2_5_lag_24h",
+      "mae_increase": 1.1998,
+      "std": 0.1418
     },
     {
       "feature": "dust",
-      "mae_increase": -0.0451,
-      "std": 0.11
+      "mae_increase": 0.8631,
+      "std": 0.1336
+    },
+    {
+      "feature": "temperature",
+      "mae_increase": 0.3406,
+      "std": 0.0447
+    },
+    {
+      "feature": "hour",
+      "mae_increase": 0.3132,
+      "std": 0.0444
+    },
+    {
+      "feature": "wind_speed",
+      "mae_increase": 0.1401,
+      "std": 0.0271
+    },
+    {
+      "feature": "pm2_5_lag_3h",
+      "mae_increase": 0.1384,
+      "std": 0.0142
+    },
+    {
+      "feature": "pressure",
+      "mae_increase": 0.1215,
+      "std": 0.0585
+    },
+    {
+      "feature": "pm2_5_lag_12h",
+      "mae_increase": 0.1023,
+      "std": 0.0146
+    },
+    {
+      "feature": "nitrogen_dioxide",
+      "mae_increase": 0.1011,
+      "std": 0.0083
+    },
+    {
+      "feature": "is_weekend",
+      "mae_increase": 0.0451,
+      "std": 0.0089
     },
     {
       "feature": "humidity",
-      "mae_increase": -0.0465,
-      "std": 0.0129
+      "mae_increase": 0.0167,
+      "std": 0.0056
     },
     {
-      "feature": "wind_direction",
-      "mae_increase": -0.0495,
-      "std": 0.0086
+      "feature": "ozone",
+      "mae_increase": 0.0029,
+      "std": 0.0021
+    },
+    {
+      "feature": "pm2_5_lag_6h",
+      "mae_increase": -0.0202,
+      "std": 0.0052
+    },
+    {
+      "feature": "pm2_5_lag_1h",
+      "mae_increase": -0.0268,
+      "std": 0.0214
+    },
+    {
+      "feature": "precipitation",
+      "mae_increase": -0.0293,
+      "std": 0.0127
     },
     {
       "feature": "carbon_monoxide",
-      "mae_increase": -0.0551,
-      "std": 0.015
+      "mae_increase": -0.0385,
+      "std": 0.0197
+    },
+    {
+      "feature": "wind_direction",
+      "mae_increase": -0.0838,
+      "std": 0.0138
     },
     {
       "feature": "sulphur_dioxide",
-      "mae_increase": -0.2544,
-      "std": 0.0402
+      "mae_increase": -0.2078,
+      "std": 0.0373
     }
   ],
   "versions": {
@@ -462,5 +469,5 @@
     "pandas": "3.1.2",
     "numpy": "2.5.5"
   },
-  "total_seconds": 26.4
+  "total_seconds": 55.7
 }

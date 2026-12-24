@@ -1,5 +1,17 @@
 rank,model,params,mean_cv_mae,std_cv_mae,mean_cv_rmse,mean_cv_r2,mean_train_mae,mean_fit_seconds
-1,Ridge,model__alpha=10.0,23.1253,6.1166,34.3466,0.6305,13.9956,0.5927
-2,Ridge,model__alpha=1.0,23.3589,6.168,34.5578,0.627,14.0398,0.6298
-3,RandomForestRegressor,"model__n_estimators=60, model__min_samples_leaf=5, model__max_depth=8",24.7436,9.2382,38.5317,0.5647,8.8488,4.9734
-4,HistGradientBoostingRegressor,"model__max_iter=100, model__max_depth=4, model__learning_rate=0.1",26.0771,11.2882,40.9876,0.5185,8.7732,1.0692
+1,Ridge,model__alpha=100.0,22.5188,5.1585,33.8968,0.6325,14.1263,0.0853
+2,Ridge,model__alpha=10.0,23.1253,6.1166,34.3466,0.6305,13.9956,0.2064
+3,Ridge,model__alpha=1.0,23.3589,6.168,34.5578,0.627,14.0398,0.4171
+4,Ridge,model__alpha=0.1,23.3925,6.1663,34.5906,0.6264,14.0494,0.2974
+5,RandomForestRegressor,"model__max_depth=8, model__min_samples_leaf=5, model__n_estimators=150",24.7049,9.1906,38.5336,0.565,8.8273,14.5101
+6,RandomForestRegressor,"model__max_depth=8, model__min_samples_leaf=2, model__n_estimators=150",24.7334,9.3129,38.5442,0.5653,8.5644,14.3431
+7,RandomForestRegressor,"model__max_depth=16, model__min_samples_leaf=5, model__n_estimators=150",24.8947,9.5406,38.6262,0.5636,5.5573,19.9524
+8,RandomForestRegressor,"model__max_depth=16, model__min_samples_leaf=2, model__n_estimators=150",24.9069,9.5839,38.5459,0.5656,3.9879,24.0146
+9,HistGradientBoostingRegressor,"model__learning_rate=0.03, model__max_depth=3, model__max_iter=200",25.4388,10.5994,39.3021,0.5539,11.5581,0.7222
+10,HistGradientBoostingRegressor,"model__learning_rate=0.03, model__max_depth=6, model__max_iter=200",25.8317,11.167,40.0979,0.5373,7.5136,2.2733
+11,HistGradientBoostingRegressor,"model__learning_rate=0.03, model__max_depth=3, model__max_iter=400",26.1829,11.6478,40.6343,0.5258,10.2356,1.3068
+12,HistGradientBoostingRegressor,"model__learning_rate=0.03, model__max_depth=6, model__max_iter=400",26.1933,11.5579,40.6211,0.5258,5.8841,3.7275
+13,HistGradientBoostingRegressor,"model__learning_rate=0.1, model__max_depth=6, model__max_iter=200",26.3859,11.6521,40.9547,0.5188,4.4458,1.7299
+14,HistGradientBoostingRegressor,"model__learning_rate=0.1, model__max_depth=6, model__max_iter=400",26.542,11.6368,41.1397,0.5141,2.6715,3.1592
+15,HistGradientBoostingRegressor,"model__learning_rate=0.1, model__max_depth=3, model__max_iter=200",26.6686,12.3063,41.4168,0.5094,9.0598,0.8195
+16,HistGradientBoostingRegressor,"model__learning_rate=0.1, model__max_depth=3, model__max_iter=400",27.0899,12.6221,42.1217,0.4935,7.4418,1.3821
